@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>수행평가 나눔터</title>
+<style>
+  :root{--bg:#f5f6f8;--card:#fff;--line:#e3e6ea;--pri:#2563eb;--pri-d:#1d4ed8;--fg:#1f2430;--mut:#6b7280;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:Pretendard,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);}
+  a{color:inherit;}
+  header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;}
+  .hwrap{max-width:1160px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;}
+  .logo{font-weight:800;font-size:20px;color:var(--pri);}
+  .logo small{display:block;font-size:11px;color:var(--mut);font-weight:500;}
+  .spacer{flex:1;}
+  .btn{border:1px solid var(--line);background:#fff;padding:9px 15px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:600;}
+  .btn.pri{background:var(--pri);color:#fff;border-color:var(--pri);}
+  .btn.pri:hover{background:var(--pri-d);}
+  .btn:hover{border-color:#c7ccd3;}
+  .who{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px;}
+  .who img{width:28px;height:28px;border-radius:50%;}
+  .banner{max-width:1160px;margin:12px auto 0;padding:0 20px;}
+  .banner .in{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;padding:10px 14px;border-radius:9px;font-size:13px;}
+  main{max-width:1160px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:270px 1fr;gap:20px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;}
+  .panel h3{margin:0 0 12px;font-size:14px;}
+  label.f{display:block;font-size:12px;color:var(--mut);margin:12px 0 5px;font-weight:600;}
+  select,input,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;}
+  textarea{resize:vertical;min-height:66px;}
+  .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+  .toolbar input{flex:1;min-width:180px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;cursor:pointer;transition:border-color .15s;}
+  .card:hover{border-color:var(--pri);}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px;}
+  .tag{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;background:#eef2ff;color:var(--pri-d);}
+  .tag.type{background:#ecfdf5;color:#047857;}
+  .tag.code{background:#f1f5f9;color:#475569;font-family:monospace;}
+  .card h4{margin:0 0 6px;font-size:15px;}
+  .card p{margin:0;font-size:13px;color:var(--mut);line-height:1.5;max-height:40px;overflow:hidden;}
+  .meta{margin-top:10px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between;}
+  .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 0;font-size:14px;}
+  /* modal */
+  .mask{position:fixed;inset:0;background:rgba(17,20,28,.5);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;}
+  .mask.on{display:flex;}
+  .modal{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:24px;}
+  .modal.wide{max-width:760px;}
+  .modal h2{margin:0 0 4px;font-size:19px;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;}
+  .doc{font-size:13.5px;line-height:1.7;color:#374151;}
+  .doc h3{font-size:15px;margin:18px 0 6px;color:#111;}
+  .doc h1{font-size:18px;margin:0 0 10px;}
+  .doc hr{border:none;border-top:1px solid var(--line);margin:14px 0;}
+  .doc ul{margin:6px 0;padding-left:20px;}
+  .detail-sec{margin-top:14px;}
+  .detail-sec .lb{font-size:12px;color:var(--mut);font-weight:700;margin-bottom:3px;}
+  .detail-sec .vl{font-size:14px;white-space:pre-wrap;line-height:1.6;}
+  /* footer */
+  footer{border-top:1px solid var(--line);background:var(--card);margin-top:30px;}
+  .fwrap{max-width:1160px;margin:0 auto;padding:22px 20px;text-align:center;font-size:13px;color:var(--mut);}
+  .flinks{margin-bottom:8px;}
+  .flinks a{color:var(--fg);font-weight:600;cursor:pointer;text-decoration:none;}
+  .flinks a:hover{color:var(--pri);text-decoration:underline;}
+  .flinks .sep{margin:0 10px;color:#c7ccd3;}
+  .school{font-size:13px;color:var(--mut);}
+  .school b{color:var(--fg);}
+  @media(max-width:820px){main{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="logo">수행평가 나눔터<small>중·고 정보 교사 수행평가 공유 플랫폼</small></div>
+    <div class="spacer"></div>
+    <div id="userBox" class="who"></div>
+    <button id="addBtn" class="btn pri" style="display:none">＋ 수행평가 등록</button>
+    <button id="loginBtn" class="btn pri">Google 로그인</button>
+    <button id="logoutBtn" class="btn" style="display:none">로그아웃</button>
+  </div>
+</header>
+
+<div id="banner" class="banner" style="display:none"><div class="in"></div></div>
+
+<main>
+  <!-- 필터 -->
+  <aside class="panel">
+    <h3>필터</h3>
+    <label class="f">학교급 / 과목</label>
+    <select id="fSchool"><option value="">전체</option></select>
+    <label class="f">영역(단원)</label>
+    <select id="fArea"><option value="">전체</option></select>
+    <label class="f">성취기준</label>
+    <select id="fStd"><option value="">전체</option></select>
+    <label class="f">평가 유형</label>
+    <select id="fType"><option value="">전체</option><option>지필</option><option>실기</option></select>
+    <label class="f">정렬</label>
+    <select id="fSort"><option value="new">최신순</option><option value="time">소요시간 적은순</option></select>
+    <button id="resetBtn" class="btn" style="width:100%;margin-top:14px;">필터 초기화</button>
+  </aside>
+
+  <!-- 목록 -->
+  <section>
+    <div class="toolbar">
+      <input id="q" placeholder="제목·준비물·내용 검색" />
+      <span id="count" style="font-size:13px;color:var(--mut);"></span>
+    </div>
+    <div id="grid" class="grid"><div class="empty">불러오는 중…</div></div>
+  </section>
+</main>
+
+<!-- 등록 모달 -->
+<div class="mask" id="addMask">
+  <div class="modal">
+    <h2>수행평가 등록</h2>
+    <p style="color:var(--mut);font-size:13px;margin:2px 0 14px">※ 게시물에 학생 개인정보(이름·학번 등)를 포함하지 마세요.</p>
+    <label class="f">제목 *</label>
+    <input id="iTitle" placeholder="예) 파이썬 리스트로 성적 처리 프로그램 만들기" />
+    <div class="row2">
+      <div><label class="f">학교급/과목 *</label><select id="iSchool"></select></div>
+      <div><label class="f">영역(단원) *</label><select id="iArea"></select></div>
+    </div>
+    <label class="f">성취기준 *</label>
+    <select id="iStd"></select>
+    <div class="row2">
+      <div><label class="f">평가 유형 *</label><select id="iType"><option>지필</option><option>실기</option></select></div>
+      <div><label class="f">소요 시간(차시) *</label><input id="iTime" type="number" min="1" value="2" /></div>
+    </div>
+    <label class="f">준비물</label>
+    <textarea id="iMaterial" placeholder="예) 노트북, 파이썬 IDE, 활동지"></textarea>
+    <label class="f">유의점</label>
+    <textarea id="iNote" placeholder="평가 시 유의사항을 적어주세요"></textarea>
+    <label class="f">평가계획서 링크 (선택)</label>
+    <input id="iPlan" placeholder="구글 드라이브 등 공유 링크(https://...)" />
+    <div class="mfoot">
+      <button class="btn" onclick="closeAdd()">취소</button>
+      <button class="btn pri" id="saveBtn">등록하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 상세 모달 -->
+<div class="mask" id="detMask"><div class="modal" id="detBox"></div></div>
+
+<!-- 약관/방침 모달 -->
+<div class="mask" id="docMask"><div class="modal wide"><div class="doc" id="docBox"></div>
+  <div class="mfoot"><button class="btn" onclick="document.getElementById('docMask').classList.remove('on')">닫기</button></div>
+</div></div>
+
+<!-- 푸터 -->
+<footer>
+  <div class="fwrap">
+    <div class="flinks">
+      <a onclick="openDoc('terms')">이용약관</a>
+      <span class="sep">|</span>
+      <a onclick="openDoc('privacy')">개인정보처리방침</a>
+    </div>
+    <div class="school">소속학교: <b>송례중학교</b> &nbsp;|&nbsp; 이름: <b>이채영</b></div>
+    <div style="margin-top:6px;font-size:12px;color:#9aa0aa;">© 2026 수행평가 나눔터. All rights reserved.</div>
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig } from "./firebase-config.js";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+
+const $ = id => document.getElementById(id);
+function banner(msg){ const b=$('banner'); b.style.display='block'; b.querySelector('.in').textContent=msg; }
+
+// ---------- 성취기준 셀렉트 채우기 ----------
+const ST = window.STANDARDS;
+function fillSchools(sel, all){ sel.innerHTML = (all?'<option value="">전체</option>':'')+Object.keys(ST).map(s=>`<option>${s}</option>`).join(''); }
+function fillAreas(schoolSel, areaSel, all){
+  const sc = schoolSel.value; areaSel.innerHTML = (all?'<option value="">전체</option>':'');
+  if(sc && ST[sc]) areaSel.innerHTML += Object.keys(ST[sc]).map(a=>`<option>${a}</option>`).join('');
+  else if(!sc && all) areaSel.innerHTML='<option value="">전체</option>';
+}
+function fillStds(schoolSel, areaSel, stdSel, all){
+  const sc=schoolSel.value, ar=areaSel.value; stdSel.innerHTML=(all?'<option value="">전체</option>':'');
+  if(sc && ar && ST[sc] && ST[sc][ar]) stdSel.innerHTML += ST[sc][ar].map(o=>`<option value="${o.code}">[${o.code}] ${o.text}</option>`).join('');
+}
+// 필터
+fillSchools($('fSchool'), true);
+$('fSchool').onchange=()=>{fillAreas($('fSchool'),$('fArea'),true);fillStds($('fSchool'),$('fArea'),$('fStd'),true);render();};
+$('fArea').onchange=()=>{fillStds($('fSchool'),$('fArea'),$('fStd'),true);render();};
+['fStd','fType','fSort'].forEach(id=>$(id).onchange=render);
+$('q').oninput=render;
+$('resetBtn').onclick=()=>{['fSchool','fArea','fStd','fType'].forEach(id=>$(id).value='');fillAreas($('fSchool'),$('fArea'),true);fillStds($('fSchool'),$('fArea'),$('fStd'),true);$('fSort').value='new';$('q').value='';render();};
+// 등록폼
+fillSchools($('iSchool'), false); fillAreas($('iSchool'),$('iArea'),false); fillStds($('iSchool'),$('iArea'),$('iStd'),false);
+$('iSchool').onchange=()=>{fillAreas($('iSchool'),$('iArea'),false);fillStds($('iSchool'),$('iArea'),$('iStd'),false);};
+$('iArea').onchange=()=>fillStds($('iSchool'),$('iArea'),$('iStd'),false);
+
+// ---------- 인증 ----------
+let user=null;
+$('loginBtn').onclick=async()=>{
+  try{ await signInWithPopup(auth,provider); }
+  catch(e){
+    if(e.code==='auth/unauthorized-domain')
+      banner('로그인 실패(unauthorized-domain): 현재 접속한 주소 "'+location.hostname+'" 를 Firebase 콘솔 → Authentication → 설정 → 승인된 도메인에 추가하세요.');
+    else banner('로그인 실패: '+e.message);
+  }
+};
+$('logoutBtn').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{
+  user=u;
+  if(u){
+    $('userBox').innerHTML=`<img src="${u.photoURL||''}"><span>${u.displayName||u.email}</span>`;
+    $('loginBtn').style.display='none';$('logoutBtn').style.display='';$('addBtn').style.display='';
+  }else{
+    $('userBox').innerHTML='';$('loginBtn').style.display='';$('logoutBtn').style.display='none';$('addBtn').style.display='none';
+  }
+  render();
+});
+
+// ---------- 데이터 ----------
+let items=[];
+try{
+  onSnapshot(query(collection(db,'assessments'),orderBy('createdAt','desc')),snap=>{
+    items=snap.docs.map(d=>({id:d.id,...d.data()}));render();
+  },err=>{ banner('데이터 로드 실패: Firestore가 생성되었는지, 규칙이 게시되었는지 확인하세요. ('+err.code+')'); });
+}catch(e){ banner('Firestore 초기화 오류: '+e.message); }
+
+// ---------- 렌더 ----------
+window.openDetail=(id)=>{
+  const it=items.find(x=>x.id===id); if(!it)return;
+  const canDel=user&&user.uid===it.uid;
+  $('detBox').innerHTML=`
+    <div class="tags"><span class="tag code">${it.code||''}</span><span class="tag type">${it.type}</span><span class="tag">${it.area||''}</span></div>
+    <h2>${esc(it.title)}</h2>
+    <div style="font-size:12px;color:#6b7280;margin-bottom:6px">${it.school||''} · ${it.time}차시 · ${it.authorName||''}</div>
+    ${sec('준비물',it.material)}${sec('유의점',it.note)}
+    ${it.plan?`<div class="detail-sec"><div class="lb">평가계획서</div><a href="${it.plan}" target="_blank" style="color:#2563eb">${esc(it.plan)}</a></div>`:''}
+    <div class="mfoot">
+      ${canDel?`<button class="btn" style="color:#dc2626;border-color:#fca5a5" onclick="delItem('${it.id}')">삭제</button>`:''}
+      <button class="btn" onclick="document.getElementById('detMask').classList.remove('on')">닫기</button>
+    </div>`;
+  $('detMask').classList.add('on');
+};
+function sec(l,v){ return v?`<div class="detail-sec"><div class="lb">${l}</div><div class="vl">${esc(v)}</div></div>`:''; }
+window.delItem=async(id)=>{ if(confirm('삭제하시겠습니까?')){ await deleteDoc(doc(db,'assessments',id)); $('detMask').classList.remove('on'); } };
+function esc(s){ return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function render(){
+  let list=items.slice();
+  const sc=$('fSchool').value,ar=$('fArea').value,st=$('fStd').value,tp=$('fType').value,qv=$('q').value.trim().toLowerCase();
+  if(sc)list=list.filter(x=>x.school===sc);
+  if(ar)list=list.filter(x=>x.area===ar);
+  if(st)list=list.filter(x=>x.code===st);
+  if(tp)list=list.filter(x=>x.type===tp);
+  if(qv)list=list.filter(x=>(x.title+x.material+x.note).toLowerCase().includes(qv));
+  if($('fSort').value==='time')list.sort((a,b)=>(a.time||0)-(b.time||0));
+  $('count').textContent=list.length+'건';
+  $('grid').innerHTML=list.length?list.map(it=>`
+    <div class="card" onclick="openDetail('${it.id}')">
+      <div class="tags"><span class="tag code">${it.code||''}</span><span class="tag type">${it.type}</span></div>
+      <h4>${esc(it.title)}</h4>
+      <p>${esc(it.material||it.note||'')}</p>
+      <div class="meta"><span>${it.school||''}</span><span>${it.time}차시</span></div>
+    </div>`).join(''):'<div class="empty">등록된 수행평가가 없습니다.'+(user?' 첫 자료를 등록해보세요!':' 로그인 후 등록할 수 있습니다.')+'</div>';
+}
+
+// ---------- 등록 ----------
+$('addBtn').onclick=()=>$('addMask').classList.add('on');
+window.closeAdd=()=>$('addMask').classList.remove('on');
+$('saveBtn').onclick=async()=>{
+  if(!user){alert('로그인이 필요합니다.');return;}
+  const title=$('iTitle').value.trim(); if(!title){alert('제목을 입력하세요.');return;}
+  const stdSel=$('iStd'); const code=stdSel.value;
+  try{
+    await addDoc(collection(db,'assessments'),{
+      title, school:$('iSchool').value, area:$('iArea').value, code,
+      stdText:stdSel.options[stdSel.selectedIndex]?.text||'',
+      type:$('iType').value, time:Number($('iTime').value)||1,
+      material:$('iMaterial').value.trim(), note:$('iNote').value.trim(), plan:$('iPlan').value.trim(),
+      uid:user.uid, authorName:user.displayName||user.email, createdAt:serverTimestamp()
+    });
+    ['iTitle','iMaterial','iNote','iPlan'].forEach(id=>$(id).value=''); $('iTime').value=2;
+    closeAdd();
+  }catch(e){ alert('등록 실패: '+e.message); }
+};
+
+// ---------- 약관/방침 모달 ----------
+window.openDoc=(k)=>{ $('docBox').innerHTML=window.DOCS[k]; $('docMask').classList.add('on'); };
+</script>
+<script src="standards.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

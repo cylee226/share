@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /assessments/{docId} {
+      // 로그인한 사용자만 읽기 가능
+      allow read: if request.auth != null;
+      // 로그인한 본인 이름으로만 생성
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid;
+      // 본인 글만 수정·삭제
+      allow update, delete: if request.auth != null
+                            && resource.data.uid == request.auth.uid;
+    }
+  }
+}
